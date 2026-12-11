@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.claude/
+.graphify_python
+.graphify_root
+graphify-out/cache/
+
+.vercel
+.impeccable/
+graphify-out/.graphify_*
+graphify-out/.needs_update
+*.tsbuildinfo

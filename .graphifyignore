@@ -1,0 +1,5 @@
+.claude/
+public/
+package-lock.json
+node_modules/
+dist/

@@ -1,0 +1,73 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/700.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import 'tailwindcss';
+
+/* Two surfaces: paper (commuter phone, setup) is read in daylight; the board is a dark terminal sign. */
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f3f1ec;
+  --color-card: #ffffff;
+  --color-ink: #16191d;
+  --color-muted: #545a62;
+  --color-line: #d9d5cc;
+
+  --color-board: #0f1215;
+  --color-panel: #191d22;
+  --color-raised: #22272d;
+  --color-edge: #333a42;
+  --color-dim: #a7aeb7;
+
+  --color-signal: #f5b301;
+  --color-signal-soft: #ffd466;
+  --color-go: #18794a;
+  --color-go-soft: #5fd38f;
+  --color-stop: #b42318;
+  --color-stop-soft: #ff8f7d;
+}
+
+button,
+summary,
+label {
+  touch-action: manipulation;
+}
+
+dialog::backdrop {
+  background: rgb(15 18 21 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print only the waiting-shed poster. */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #qr-poster,
+  #qr-poster * {
+    visibility: visible;
+  }
+  #qr-poster {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
