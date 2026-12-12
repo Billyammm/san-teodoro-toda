@@ -4,7 +4,22 @@
 
 Residents scan a QR sticker at the waiting shed, tap where they are, and the terminal dispatcher sees the request instantly — with the next tricycle, seats left, and a one-tap "Assign to #1 Driver". No app install, no login.
 
-> Open the deployed site: the **Split-Screen Live Demo** (default, unlocked) shows the commuter's phone and the dispatch board side by side. Send a ping on the left, assign it on the right, and watch both update in real time. Open a second tab to see cross-tab sync.
+**Live demo: [san-teodoro-toda.vercel.app](https://san-teodoro-toda.vercel.app)**
+
+![Split-screen live demo: commuter phone on the left, dispatch board on the right](docs/screenshots/split-view.png)
+
+## Try it in 60 seconds
+1. Open the [live demo](https://san-teodoro-toda.vercel.app). The **Live Demo** tab shows the commuter's phone and the dispatch board side by side.
+2. On the phone, tap a pickup point (e.g. **Guitisan**), then **Tawagin ang tricycle**.
+3. On the board, the ping appears with a chime. Tap **Assign to #1 Driver**: seats fill and the phone's tracker shows which tricycle is coming.
+4. Tap **Dispatch** on the #1 tricycle: the trip is logged and #2 moves up. **Undo** is offered for 8 seconds.
+5. Open the site in a **second tab**: every change syncs between tabs live.
+
+The dispatcher PIN for the demo is **`1234`**. Setup → **Reset Demo Data** restores the starting queue.
+
+| Commuter phone (QR link) | Dispatch board (terminal tablet) |
+| --- | --- |
+| <img src="docs/screenshots/commuter-phone.png" alt="Commuter screen: pick location and number of riders, then call a tricycle" width="280"> | <img src="docs/screenshots/board.png" alt="Dispatch board: incoming pings with wait timers and the FIFO tricycle queue with seat counts" width="560"> |
 
 ## Routes and pickup points
 Seeded from the real San Teodoro TODA workflow (fares and travel times are editable in Setup):
@@ -29,7 +44,7 @@ Opening `?view=commuter` (the URL on the printed waiting-shed QR poster) or tapp
 | Live tracker: "Tricycle ST-001 is on the way to Balanoy! (~15 mins)" | FIFO queue: #1 Next to depart, big ±Seat buttons, seat dots, green when full |
 | I've Boarded / Cancel (cancelling frees the seats) | Dispatch Trip → trip log, #2 promoted to #1 |
 
-Plus: daily summary (trips, passengers, trips per body number), CSV export, printable waiting-shed QR poster (Filipino + English), editable routes and fares, dispatcher PIN, live Philippine-time clock, Undo after Dispatch, and Reset Demo Data (demo mode only).
+Plus: Tagalog / English switch on the commuter screen, daily summary (trips, passengers, trips per body number), CSV export, printable waiting-shed QR poster (Filipino + English), editable routes and fares, dispatcher PIN, live Philippine-time clock, Undo after Dispatch, and Reset Demo Data (demo mode only).
 
 ## Tech
 React 19 + Vite + TypeScript + Tailwind CSS 4 · `lucide-react` · `qrcode.react` · Barlow / Barlow Condensed (self-hosted via `@fontsource`) · Web Audio API · Vitest
